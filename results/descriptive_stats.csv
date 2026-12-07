@@ -1,0 +1,8 @@
+variable,n,mean,median,std,variance,min,Q1,Q3,max
+Accidents per facility (all plants),21814,0.33,0.0,1.45,2.1,0.0,0.0,0.0,52.0
+RMP operating years covered per facility,21814,17.58,17.06,9.53,90.81,4.6,9.81,27.62,31.53
+"Normalized accident rate (acc / 10 yrs, all plants)",21814,0.16,0.0,0.72,0.51,0.0,0.0,0.0,30.03
+"Normalized accident rate (acc / 10 yrs, >0 plants)",3280,1.08,0.67,1.56,2.43,0.32,0.36,1.04,30.03
+"Total property damage per facility (US$k, all)",21814,376.68,0.0,8698.74,75667996.02,0.0,0.0,0.0,603000.0
+"Normalized damage rate (US$k / 10 yrs, >0 damage plants)",1055,3024.6,45.68,14044.42,197245845.55,0.0,1.73,584.48,195823.73
+"Property damage per accident (US$k, >0 damage accidents)",1730,4749.71,100.0,28157.78,792860537.36,0.0,3.5,900.0,603000.0

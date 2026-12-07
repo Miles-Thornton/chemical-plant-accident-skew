@@ -1,0 +1,9 @@
+naics5,industry,plants,accidents,zero_acc_pct,median_yrs,pooled_rate_10yr,disp_raw,disp_exposure_adj,gini_rate_10yr,gini_dmg_10yr,pct_plants_50_acc_rate,pct_plants_80_dmg_rate
+32531,Fertilizer,366,245,80.3,20.0,0.36,9.16,8.66,0.925,0.996,1.9,0.3
+49312,Cold storage,1076,257,82.8,22.2,0.12,1.66,1.55,0.889,0.99,4.2,0.8
+32519,Basic organic chem.,577,454,70.7,20.0,0.4,8.69,6.66,0.853,0.991,4.7,0.5
+32521,Resins & rubber,274,185,71.2,25.0,0.32,3.6,2.74,0.822,0.982,6.9,1.1
+32518,Basic inorganic chem.,288,616,55.6,20.0,1.13,9.68,6.67,0.786,0.988,7.3,1.0
+31161,Meat & poultry,666,596,58.0,25.3,0.41,3.22,2.61,0.763,0.995,8.1,0.3
+32511,Petrochemicals,90,256,44.4,28.4,1.26,14.27,10.35,0.722,0.906,10.0,8.9
+32411,Petroleum refineries,158,649,32.9,28.6,1.74,6.83,5.3,0.629,0.842,13.9,14.6
