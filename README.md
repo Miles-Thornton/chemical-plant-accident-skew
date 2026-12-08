@@ -1,5 +1,7 @@
 # U.S. Chemical Plant Accident Skew (EPA RMP, 1994–2025)
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Miles-Thornton/chemical-plant-accident-skew/blob/main/epa_rmp_analysis.ipynb)
+
 A focused data-cleaning and visualization study of **21,814 U.S. EPA Risk Management Program (RMP) chemical facilities** and **7,261 reportable accidents**, normalized to each plant's **rate per 10 operating years** so longer-tenured sites are not overcounted.
 
 ## Key Findings
@@ -28,6 +30,7 @@ python build_excel.py     # exports all tables into data/epa_rmp_data.xlsx
 
 | Path | Description |
 |---|---|
+| `epa_rmp_analysis.ipynb` | Single all-in-one Google Colab notebook (loads raw CSVs directly from GitHub, cleans data, runs all 22 tests, and renders all 3 figures) |
 | `clean_data.py` | Removes 6 invalid date typos, joins facilities to exact RMP operating years covered, and computes normalized 10-year accident & damage rates |
 | `analysis.py` | Computes descriptive statistics (`results/descriptive_stats.csv`), within-industry dispersion & Gini metrics (`results/industry_summary.csv`), and formal hypothesis tests (`results/tests.csv`) |
 | `make_graphs.py` | Self-contained script that reproduces all 3 figures (300 DPI) |
