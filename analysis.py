@@ -183,14 +183,14 @@ def hypothesis_tests(fac: pd.DataFrame, acc: pd.DataFrame) -> pd.DataFrame:
         "summary": "Refineries 1.74/10yr & Petrochem 1.26/10yr vs Cold storage 0.12/10yr",
     })
 
-    # 5. High-rate (2+/10yr) vs Low-rate (<1/10yr) equipment failure share: overall + facility-level
+    # 5. High-rate (1.5+/10yr) vs Low-rate (<1/10yr) equipment failure share: overall + facility-level
     ab = acc[acc["InitiatingEvent"].isin(["a", "b"])].copy()
     ab["is_eq"] = (ab["InitiatingEvent"] == "a").astype(int)
-    hi_all = ab.loc[ab["rate_per_10yr"] >= 2.0, "is_eq"]
+    hi_all = ab.loc[ab["rate_per_10yr"] >= 1.5, "is_eq"]
     lo_all = ab.loc[ab["rate_per_10yr"] < 1.0, "is_eq"]
     _, p_all = fisher_test(hi_all, lo_all)
     rows.append({
-        "test": "Overall equipment failure share: 2+/10yr vs <1/10yr plants (Fisher exact)",
+        "test": "Overall equipment failure share: 1.5+/10yr vs <1/10yr plants (Fisher exact)",
         "n": len(hi_all) + len(lo_all),
         "statistic": float((hi_all.mean() - lo_all.mean()) * 100),
         "p_value": p_all,
@@ -199,11 +199,11 @@ def hypothesis_tests(fac: pd.DataFrame, acc: pd.DataFrame) -> pd.DataFrame:
 
     # Cluster-robust per-facility check (equal weight per plant; Welch t-test avoids 0/1 rank ties)
     fac_eq = ab.groupby(["EPAFacilityID", "rate_per_10yr"])["is_eq"].mean().reset_index()
-    f_hi = fac_eq.loc[fac_eq["rate_per_10yr"] >= 2.0, "is_eq"]
+    f_hi = fac_eq.loc[fac_eq["rate_per_10yr"] >= 1.5, "is_eq"]
     f_lo = fac_eq.loc[fac_eq["rate_per_10yr"] < 1.0, "is_eq"]
     t_fac, p_fac = stats.ttest_ind(f_hi, f_lo, equal_var=False)
     rows.append({
-        "test": "Cluster-robust per-plant equipment share: 2+/10yr vs <1/10yr (Welch t-test)",
+        "test": "Cluster-robust per-plant equipment share: 1.5+/10yr vs <1/10yr (Welch t-test)",
         "n": len(f_hi) + len(f_lo), "statistic": float(t_fac), "p_value": float(p_fac),
         "summary": f"Mean plant equip share: high-rate {f_hi.mean()*100:.1f}% (n={len(f_hi)}) vs low-rate {f_lo.mean()*100:.1f}% (n={len(f_lo)})",
     })
@@ -212,10 +212,10 @@ def hypothesis_tests(fac: pd.DataFrame, acc: pd.DataFrame) -> pd.DataFrame:
     for code in ["32531", "32521", "31161", "32411", "32519", "32511", "32518"]:
         s = ab[ab["naics5"] == code]
         lo = s.loc[s["rate_per_10yr"] < 1.0, "is_eq"]
-        hi = s.loc[s["rate_per_10yr"] >= 2.0, "is_eq"]
+        hi = s.loc[s["rate_per_10yr"] >= 1.5, "is_eq"]
         _, pv = fisher_test(hi, lo)
         rows.append({
-            "test": f"Equipment failure share in {SECTORS[code]}: 2+/10yr vs <1/10yr (Fisher)",
+            "test": f"Equipment failure share in {SECTORS[code]}: 1.5+/10yr vs <1/10yr (Fisher)",
             "n": len(hi) + len(lo),
             "statistic": float((hi.mean() - lo.mean()) * 100),
             "p_value": pv,
@@ -225,13 +225,13 @@ def hypothesis_tests(fac: pd.DataFrame, acc: pd.DataFrame) -> pd.DataFrame:
     # 7. Contributing factor shifts in refining & chemical manufacturing (Figure 3B)
     proc_sec = acc[acc["naics5"].isin(["32411", "32511", "32518", "32519", "32521", "32531"])]
     lo_df = proc_sec[proc_sec["rate_per_10yr"] < 1.0]
-    hi_df = proc_sec[proc_sec["rate_per_10yr"] >= 2.0]
+    hi_df = proc_sec[proc_sec["rate_per_10yr"] >= 1.5]
     for col, label in FACTORS.items():
         h = (hi_df[col] == "Yes").astype(int)
         l = (lo_df[col] == "Yes").astype(int)
         _, pv = fisher_test(h, l)
         rows.append({
-            "test": f"Contributing factor '{label}' (refining & chem): 2+/10yr vs <1/10yr (Fisher)",
+            "test": f"Contributing factor '{label}' (refining & chem): 1.5+/10yr vs <1/10yr (Fisher)",
             "n": len(h) + len(l),
             "statistic": float((h.mean() - l.mean()) * 100),
             "p_value": pv,

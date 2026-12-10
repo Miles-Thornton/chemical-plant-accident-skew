@@ -81,14 +81,14 @@ def build_summary_tables(fac: pd.DataFrame, acc: pd.DataFrame) -> tuple[pd.DataF
         })
     t2 = pd.DataFrame(t2_rows).sort_values("% Plants Driving 50% of 10-Yr Accident Rate")
 
-    # Table 3: High-rate (2+/10yr) vs low-rate (<1/10yr) equipment failure share (Figure 3A)
+    # Table 3: High-rate (1.5+/10yr) vs low-rate (<1/10yr) equipment failure share (Figure 3A)
     ab = acc[acc["InitiatingEvent"].isin(["a", "b"])].copy()
     ab["is_eq"] = (ab["InitiatingEvent"] == "a").astype(int)
     t3_rows = []
     for code in ["32531", "31161", "32519", "32411", "32521", "32511", "32518"]:
         s = ab[ab["naics5"] == code]
         lo = s.loc[s["rate_per_10yr"] < 1.0, "is_eq"]
-        hi = s.loc[s["rate_per_10yr"] >= 2.0, "is_eq"]
+        hi = s.loc[s["rate_per_10yr"] >= 1.5, "is_eq"]
         p = float(stats.fisher_exact([
             [int(hi.sum()), int((1 - hi).sum())],
             [int(lo.sum()), int((1 - lo).sum())],
@@ -97,7 +97,7 @@ def build_summary_tables(fac: pd.DataFrame, acc: pd.DataFrame) -> tuple[pd.DataF
             "Industry": SECTORS[code],
             "Low-Rate (<1/10yr) n": len(lo),
             "Low-Rate Equip Failure (%)": round(lo.mean() * 100, 1),
-            "High-Rate (2+/10yr) n": len(hi),
+            "High-Rate (1.5+/10yr) n": len(hi),
             "High-Rate Equip Failure (%)": round(hi.mean() * 100, 1),
             "Difference (pp)": round((hi.mean() - lo.mean()) * 100, 1),
             "Fisher p-value": round(p, 4),
@@ -143,7 +143,7 @@ def main() -> None:
         for heading, tbl in [
             ("1. Concentration by Normalized 10-Year Accident Rate Tier (21,814 U.S. RMP Facilities)", t1),
             ("2. Within-Industry Skew Ranked by 10-Year Accident & Damage Rates", t2),
-            ("3. Equipment Failure Share: High-Rate (2+/10 yr) vs. Low-Rate (<1/10 yr) Plants", t3),
+            ("3. Equipment Failure Share: High-Rate (1.5+/10 yr) vs. Low-Rate (<1/10 yr) Plants", t3),
         ]:
             ws_sum.write(row, 0, heading, sec_fmt)
             row += 1

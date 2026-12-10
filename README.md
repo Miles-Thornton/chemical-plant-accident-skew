@@ -8,7 +8,7 @@ A focused data-cleaning and visualization study of **21,814 U.S. EPA Risk Manage
 
 1. **Extreme concentration even after adjusting for operating tenure:** Just **2.8% of plants (605 facilities with ≥1.5 accidents / 10 yrs)** account for **55%** of the combined 10-year accident rate and **57%** of the combined 10-year property-damage rate, while **85%** of regulated plants had zero accidents.
 2. **Skew persists inside every individual industry:** Ranking plants by 10-year rates within each sector, fewer than **14%** of plants drive half of accidents in every industry (down to **1.9%** in fertilizer manufacturing), and fewer than **15%** drive **80%** of property damage (under **1.1%** in six of eight sectors).
-3. **High-rate plants fail more from equipment & maintenance:** Comparing high-rate (**2+ / 10 yrs**) vs. low-rate (**< 1 / 10 yrs**) facilities, equipment failure rises in **7 of 7 major sectors**, and operator-reported **maintenance** factors rise (+4.8 pp, $p = 0.026$) while **human error** (−9.6 pp, $p = 0.0003$) and **management error** (−4.7 pp, $p = 0.0001$) fall.
+3. **High-rate plants fail more from equipment & maintenance:** Comparing high-rate (**1.5+ / 10 yrs**) vs. low-rate (**< 1 / 10 yrs**) facilities, equipment failure rises overall (**62.7%** vs. **57.2%**, Fisher $p = 1.9 \times 10^{-5}$) and in 6 of 7 major sectors, while operator-reported **maintenance** factors rise (+5.0 pp, $p = 0.017$) and **human error** (−8.8 pp, $p = 0.0008$) and **management error** (−3.8 pp, $p = 0.0016$) fall.
 
 ## Figures
 

@@ -254,8 +254,8 @@ def stars(p: float) -> str:
 
 
 def plot_equipment_shift(acc: pd.DataFrame) -> None:
-    """Compare equipment failure and contributing factors in high-rate (2+/10yr) vs low-rate (<1/10yr) plants."""
-    hi_cut, lo_cut = 2.0, 1.0
+    """Compare equipment failure and contributing factors in high-rate (1.5+/10yr) vs low-rate (<1/10yr) plants."""
+    hi_cut, lo_cut = 1.5, 1.0
 
     # Panel A: equipment failure share across 7 major industries
     ab = acc[acc["InitiatingEvent"].isin(["a", "b"])].copy()
@@ -299,10 +299,11 @@ def plot_equipment_shift(acc: pd.DataFrame) -> None:
     a1.scatter(da["lo"], y, s=48, color=BLUE, edgecolor=SURFACE, lw=1, zorder=3,
                label="< 1 acc. / 10 yrs")
     a1.scatter(da["hi"], y, s=48, color=RED, edgecolor=SURFACE, lw=1, zorder=3,
-               label="2+ acc. / 10 yrs")
+               label="1.5+ acc. / 10 yrs")
     for yi, r in da.iterrows():
         sig = stars(r["p"])
-        a1.text(r["hi"] + 1.5, yi, f"+{r['diff']:.0f}{sig}", va="center", fontsize=8,
+        x_lbl = max(r["hi"], r["lo"]) + 1.5
+        a1.text(x_lbl, yi, f"{r['diff']:+.0f}{sig}", va="center", fontsize=8,
                 color=INK if sig else MUTED, fontweight="bold" if sig else "normal")
     a1.set_yticks(y)
     a1.set_yticklabels(da["name"], fontsize=8.3)
@@ -329,7 +330,7 @@ def plot_equipment_shift(acc: pd.DataFrame) -> None:
     a2.set_yticklabels(db["name"], fontsize=8.3)
     a2.set_xlim(-15, 10)
     a2.set_ylim(-0.6, len(db) - 0.4)
-    a2.set_xlabel("Percentage-point difference,\n2+ / 10 yr plants minus < 1 / 10 yr plants", fontsize=8.3)
+    a2.set_xlabel("Percentage-point difference,\n1.5+ / 10 yr plants minus < 1 / 10 yr plants", fontsize=8.3)
     a2.set_title("B. Contributing factors (refining & chemical plants)", fontsize=9, loc="left", pad=22)
     a2.text(0.5, 1.0, "← less common at high-rate plants      more common →",
             transform=a2.transAxes, ha="center", va="bottom", fontsize=7.5, color=MUTED)
@@ -339,7 +340,7 @@ def plot_equipment_shift(acc: pd.DataFrame) -> None:
     add_title(
         fig,
         "High-rate plants fail more from equipment and maintenance",
-        "Causes compared between plants with 2+ vs. < 1 accidents per 10 operating years (tenure-normalized)",
+        "Causes compared between plants with 1.5+ vs. < 1 accidents per 10 operating years (tenure-normalized)",
         y=0.98,
     )
     fig.text(
